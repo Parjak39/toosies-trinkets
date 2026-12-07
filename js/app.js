@@ -3,7 +3,7 @@
 
   const SITE = window.SITE || {};
   const COLLECTIONS = window.COLLECTIONS || [];
-  const TRINKETS = window.TRINKETS || [];
+  const TRINKETS = (window.TRINKETS || []).filter((t) => !t.hidden); // hidden: true keeps an item off the site
 
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) =>

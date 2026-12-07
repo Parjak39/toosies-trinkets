@@ -33,6 +33,7 @@ Copy one of the `{ ... },` blocks in the `TRINKETS` list, paste it, and change t
   materials: "Wood, paint",
   year: 2026,
   featured: true,                  // optional: shows it first
+  // hidden: true,                 // optional: keeps it in the file but off the site
 },
 ```
 

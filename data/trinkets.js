@@ -126,8 +126,9 @@ window.COLLECTIONS = [
      materials   : the wood & finish, e.g. "Pine, acrylic paint"
      year        : year it was made
      featured    : true puts it at the front of the list
+     hidden      : true keeps it in this file but off the site
 
-   ⚠ These are EXAMPLE trinkets. Replace them with your real ones!
+   The made-up example trinkets are kept below with hidden: true.
    --------------------------------------------------------------------- */
 window.TRINKETS = [
   // ── Christmas ────────────────────────────────────────────────
@@ -183,6 +184,7 @@ window.TRINKETS = [
   },
   {
     id: "wooden-gnome",
+    hidden: true, // example placeholder
     name: "Block Gnome",
     collection: "christmas",
     emoji: "🎅",
@@ -196,6 +198,7 @@ window.TRINKETS = [
   },
   {
     id: "wooden-star",
+    hidden: true, // example placeholder
     name: "Barn Star",
     collection: "christmas",
     emoji: "⭐",
@@ -209,6 +212,7 @@ window.TRINKETS = [
   },
   {
     id: "mini-sled",
+    hidden: true, // example placeholder
     name: "Mini Wooden Sled",
     collection: "christmas",
     emoji: "🛷",
@@ -222,6 +226,7 @@ window.TRINKETS = [
   },
   {
     id: "wood-slice-ornaments",
+    hidden: true, // example placeholder
     name: "Wood Slice Ornament Set",
     collection: "christmas",
     emoji: "🎄",
@@ -235,6 +240,7 @@ window.TRINKETS = [
   },
   {
     id: "reindeer-trio",
+    hidden: true, // example placeholder
     name: "Log Reindeer Trio",
     collection: "christmas",
     emoji: "🦌",
@@ -248,6 +254,7 @@ window.TRINKETS = [
   },
   {
     id: "tree-cutout",
+    hidden: true, // example placeholder
     name: "Stacked Pallet Tree",
     collection: "christmas",
     emoji: "🌲",
@@ -381,6 +388,7 @@ window.TRINKETS = [
   },
   {
     id: "pumpkin-stack",
+    hidden: true, // example placeholder
     name: "Stacked Pumpkin Post",
     collection: "halloween",
     emoji: "🎃",
@@ -394,6 +402,7 @@ window.TRINKETS = [
   },
   {
     id: "bat-garland",
+    hidden: true, // example placeholder
     name: "Wooden Bat Garland",
     collection: "halloween",
     emoji: "🦇",
@@ -407,6 +416,7 @@ window.TRINKETS = [
   },
   {
     id: "ghost-cutout",
+    hidden: true, // example placeholder
     name: "Porch Ghost Cutout",
     collection: "halloween",
     emoji: "👻",
@@ -420,6 +430,7 @@ window.TRINKETS = [
   },
   {
     id: "black-cat",
+    hidden: true, // example placeholder
     name: "Black Cat Shelf Sitter",
     collection: "halloween",
     emoji: "🐈‍⬛",
@@ -433,6 +444,7 @@ window.TRINKETS = [
   },
   {
     id: "tombstone",
+    hidden: true, // example placeholder
     name: "Mini Tombstone Set",
     collection: "halloween",
     emoji: "🪦",
