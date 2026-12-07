@@ -101,6 +101,15 @@ window.COLLECTIONS = [
     scene: "leaves",
     blurb: "Harvest decorations for a cozy autumn table.",
   },
+  {
+    id: "home",
+    name: "Misc.",
+    emoji: "🏠",
+    color: "#6b4423",
+    color2: "#c8a07a",
+    scene: "plain",
+    blurb: "Wooden pieces for every day of the year, no holiday required.",
+  },
 ];
 
 /* ---------------------------------------------------------------------
@@ -434,5 +443,43 @@ window.TRINKETS = [
     size: "4–6 in tall",
     materials: "Pine, gray stone-effect paint",
     year: 2026,
+  },
+
+  // ── Misc. ────────────────────────────────────────────────────
+  {
+    id: "black-natural-countertop-riser",
+    name: "Black & Natural Countertop Riser",
+    collection: "home",
+    images: ["images/trinkets/black-natural-countertop-riser.jpg"],
+    description:
+      "A thick, scorched black top with a glossy finish that shows off the grain, set on natural pine legs.",
+    price: "$40",
+  },
+  {
+    id: "white-countertop-riser",
+    name: "White Countertop Riser",
+    collection: "home",
+    images: ["images/trinkets/white-countertop-riser.jpg"],
+    description:
+      "A chunky riser painted white from top to legs, for a clean farmhouse look.",
+    price: "$40",
+  },
+  {
+    id: "dark-brown-countertop-riser",
+    name: "Dark Brown Countertop Riser",
+    collection: "home",
+    images: ["images/trinkets/dark-brown-countertop-riser.jpg"],
+    description:
+      "A thick top and legs in a deep brown stain, with the wood grain still showing through.",
+    price: "$40",
+  },
+  {
+    id: "brown-countertop-riser",
+    name: "Brown Countertop Riser",
+    collection: "home",
+    images: ["images/trinkets/brown-countertop-riser.jpg"],
+    description:
+      "A thick top and legs in a warm brown stain with a strong grain pattern.",
+    price: "$40",
   },
 ];
