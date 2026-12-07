@@ -10,7 +10,7 @@
 
 window.SITE = {
   name: "Toosie's Trinkets",
-  headline: "Little trinkets for every season",
+  headline: "Trinkets for every season",
   tagline:
     "Handmade wooden holiday decorations, cut, sanded and painted one at a time at our family workbench.",
 
