@@ -71,7 +71,7 @@ and background scene. Visitors can switch to any collection with the dropdown in
 
 ### Your email
 
-Replace `hello@example.com` in `SITE` with your real email. The "Email us" and
+The contact email is set in `SITE` (`email`). The "Email us" and
 "Ask about this trinket" buttons use it.
 
 ## Preview on your computer

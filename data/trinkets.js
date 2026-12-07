@@ -28,7 +28,7 @@ window.SITE = {
 
   contactText:
     "Have a question about a trinket, or an idea for one we should build? We'd love to hear from you.",
-  email: "hello@example.com", // ← put your real email here
+  email: "toosiestrinkets@gmail.com",
 };
 
 /* ---------------------------------------------------------------------
