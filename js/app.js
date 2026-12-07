@@ -57,8 +57,44 @@
     return s + "</div>";
   }
 
-  const SPIDER =
-    '<div class="spider"><span class="thread"></span><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#111" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M15 17Q7 10 3 15M14 21Q5 18 2 23M14 24Q6 27 4 33M16 27Q11 32 10 38M25 17Q33 10 37 15M26 21Q35 18 38 23M26 24Q34 27 36 33M24 27Q29 32 30 38"/></g><circle cx="20" cy="23" r="7" fill="#111"/><circle cx="20" cy="13.5" r="4.5" fill="#111"/><circle cx="18.4" cy="13" r="1" fill="#ff8a1f"/><circle cx="21.6" cy="13" r="1" fill="#ff8a1f"/></svg></div>';
+  /* ---------- Spiders ----------
+     Every spider has red eyes; clicking one turns its eyes green (click again for red).
+     Secret: on the Halloween collection, turn every spider's eyes green for a surprise. */
+  const eyes = { dangle: false, web: false, about: false }; // true = green
+  const bugAttrs = (name) => `data-bug="${name}" class="bug${eyes[name] ? " green" : ""}"`;
+
+  // Seen from above, head pointing up, drawn around (0,0) in a 40×40 box.
+  function bugArt(big) {
+    const legs = "M-2 -5L-7 -10L-8 -17M-2.6 -3.5L-10 -6L-14 -11M-2.6 -1.5L-10 1L-15 6M-2 .5L-7 6L-10 15";
+    const extra = big
+      ? '<circle class="eye" cx="-2.3" cy="-5.1" r=".6"/><circle class="eye" cx="2.3" cy="-5.1" r=".6"/><circle class="eye" cx="-.6" cy="-4.6" r=".45"/><circle class="eye" cx=".6" cy="-4.6" r=".45"/><path class="fangs" d="M-1 -6.6L-1.5 -8.6M1 -6.6L1.5 -8.6"/>'
+      : "";
+    return `<g class="legs"><path d="${legs}"/><path d="${legs}" transform="scale(-1 1)"/></g>
+      <ellipse class="body" cx="0" cy="6" rx="5" ry="6.5"/><ellipse class="body" cx="0" cy="-3" rx="3.4" ry="3.8"/>
+      <circle class="eye" cx="-1.25" cy="-5.9" r="1.1"/><circle class="eye" cx="1.25" cy="-5.9" r="1.1"/>${extra}`;
+  }
+
+  const SPIDER = () =>
+    `<div class="spider"><span class="thread"></span><svg viewBox="0 0 40 40" aria-hidden="true" ${bugAttrs("dangle")}><g stroke="#111" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M15 17Q7 10 3 15M14 21Q5 18 2 23M14 24Q6 27 4 33M16 27Q11 32 10 38M25 17Q33 10 37 15M26 21Q35 18 38 23M26 24Q34 27 36 33M24 27Q29 32 30 38"/></g><circle cx="20" cy="23" r="7" fill="#111"/><circle cx="20" cy="13.5" r="4.5" fill="#111"/><circle class="eye" cx="18.4" cy="13" r="1.1"/><circle class="eye" cx="21.6" cy="13" r="1.1"/></svg></div>`;
+
+  // A spider that creeps around a loop of the cobweb (same 260×260 layout as webSVG).
+  function webCrawlerSVG() {
+    const deg = Math.PI / 180;
+    const p = (r, a) => `${(r * Math.cos(a * deg)).toFixed(1)} ${(r * Math.sin(a * deg)).toFixed(1)}`;
+    const ring = (r, from, to) => {
+      let s = "";
+      for (let a = from; a !== to; a += from < to ? 16 : -16) {
+        const b = a + (from < to ? 16 : -16);
+        s += `Q${p(r * 0.86, (a + b) / 2)} ${p(r, b)}`;
+      }
+      return s;
+    };
+    const d = `M${p(84, 16)}L${p(172, 16)}${ring(172, 16, 64)}L${p(84, 64)}${ring(84, 64, 16)}Z`;
+    return `<svg class="web-crawl" viewBox="0 0 260 260" aria-hidden="true"><path id="crawl-path" d="${d}" fill="none"/>
+      <g ${bugAttrs("web")}><animateMotion dur="30s" repeatCount="indefinite" rotate="auto" calcMode="linear"
+        keyPoints="0;.2;.2;.42;.42;.55;.55;.8;.8;1" keyTimes="0;.12;.22;.36;.46;.54;.64;.78;.86;1"><mpath href="#crawl-path"/></animateMotion>
+        <g transform="rotate(90)"><circle class="hit" r="22"/>${bugArt()}</g></g></svg>`;
+  }
 
   const SCENES = {
     christmas: {
@@ -66,7 +102,7 @@
       edge: "snow", header: lightsHTML,
     },
     halloween: {
-      particles: [BAT], motion: "fly", count: 6, edge: "hills", header: () => SPIDER,
+      particles: [BAT], motion: "fly", count: 6, edge: "hills", header: SPIDER, bugs: webCrawlerSVG,
       extras: () => '<div class="moon"></div>' + webSVG() + '<div class="fog"></div><div class="fog f2"></div>',
     },
     hearts: { particles: ["♥", "♥", "♡"], motion: "rise", count: 16, color: "#f3a6c0", edge: "hills" },
@@ -107,6 +143,7 @@
     $("#flurry").innerHTML = particlesHTML(sc);
     $("#scene").innerHTML = (sc.extras ? sc.extras() : "") + (EDGES[sc.edge] || "");
     $("#header-decor").innerHTML = sc.header ? sc.header() : "";
+    $("#bugs").innerHTML = sc.bugs ? sc.bugs() : "";
   }
 
   /* =====================================================================
@@ -372,6 +409,78 @@
     if (e.key === "ArrowRight") step(1);
   });
   dialog.addEventListener("close", syncURL);
+
+  /* ---------- Spider in the "Our story" section: wanders, stops, wanders again ---------- */
+  (function aboutSpider() {
+    const sec = $("#about");
+    if (!sec) return;
+    const el = document.createElement("div");
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `<svg viewBox="-20 -20 40 40" ${bugAttrs("about")}>${bugArt()}</svg>`;
+    el.className = "about-bug";
+    sec.appendChild(el);
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let x = 0, y = 0, ang = 0, tx = 0, ty = 0, wait = 0, last = 0, visible = false;
+    const pick = () => { tx = rand(16, sec.clientWidth - 16); ty = rand(16, sec.clientHeight - 16); };
+    const place = () => { el.style.transform = `translate(${x - 12}px, ${y - 12}px) rotate(${ang + 90}deg)`; };
+    x = rand(20, sec.clientWidth * 0.4); y = sec.clientHeight - 30; pick(); place();
+    function tick(t) {
+      const dt = Math.min(0.05, (t - (last || t)) / 1000);
+      last = t;
+      if (wait > 0) { wait -= dt; el.classList.remove("moving"); }
+      else {
+        const dx = tx - x, dy = ty - y, dist = Math.hypot(dx, dy);
+        if (dist < 3) { wait = rand(0.6, 4); pick(); }
+        else {
+          const want = (Math.atan2(dy, dx) * 180) / Math.PI;
+          ang += ((((want - ang) % 360) + 540) % 360 - 180) * Math.min(1, dt * 6); // turn smoothly
+          const v = 34 * dt;
+          x += Math.cos((ang * Math.PI) / 180) * v;
+          y += Math.sin((ang * Math.PI) / 180) * v;
+          x = Math.max(8, Math.min(sec.clientWidth - 8, x));
+          y = Math.max(8, Math.min(sec.clientHeight - 8, y));
+          el.classList.add("moving");
+          if (Math.random() < dt * 0.25) wait = rand(0.3, 1.5); // the odd sudden stop
+        }
+        place();
+      }
+      if (visible) requestAnimationFrame(tick); else last = 0;
+    }
+    if (still) return;
+    new IntersectionObserver(([e]) => {
+      const was = visible;
+      visible = e.isIntersecting;
+      if (visible && !was) requestAnimationFrame(tick);
+    }).observe(sec);
+  })();
+
+  /* ---------- Spider eyes + the secret ---------- */
+  document.addEventListener("click", (e) => {
+    const bug = e.target.closest && e.target.closest("[data-bug]");
+    if (!bug) return;
+    const name = bug.dataset.bug;
+    eyes[name] = !eyes[name];
+    document.querySelectorAll(`[data-bug="${name}"]`).forEach((b) => b.classList.toggle("green", eyes[name]));
+    if (state.collection === "halloween" && Object.values(eyes).every(Boolean)) setTimeout(jumpScare, 350);
+  });
+
+  function jumpScare() {
+    if (document.querySelector(".scare")) return;
+    const box = document.createElement("div");
+    box.className = "scare";
+    box.setAttribute("aria-hidden", "true");
+    box.innerHTML = `<svg viewBox="-20 -20 40 40">${bugArt(true)}</svg>`;
+    document.body.appendChild(box);
+    if (navigator.vibrate) navigator.vibrate([120, 60, 220]);
+    const done = () => {
+      box.remove();
+      Object.keys(eyes).forEach((k) => (eyes[k] = false)); // back to red so it can happen again
+      document.querySelectorAll("[data-bug]").forEach((b) => b.classList.remove("green"));
+    };
+    box.addEventListener("animationend", (ev) => { if (ev.target === box) done(); });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(done, 1200);
+    box.addEventListener("click", done);
+  }
 
   /* ---------- Start ---------- */
   const params = new URLSearchParams(location.search);
