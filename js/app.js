@@ -245,7 +245,8 @@
       .map((t, i) => {
         const tc = collOf(t);
         const status = STATUS[t.status] && t.status !== "available" ? t.status : "";
-        return `<a class="card${t.status === "sold" ? " is-sold" : ""}" href="?item=${encodeURIComponent(t.id)}" data-id="${esc(t.id)}" style="--i:${Math.min(i, 12)};--c1:${esc(tc.color)}">
+        const theme = SCENES[tc.scene] ? tc.scene : "plain";
+        return `<a class="card theme-${theme}${t.status === "sold" ? " is-sold" : ""}" href="?item=${encodeURIComponent(t.id)}" data-id="${esc(t.id)}" style="--i:${Math.min(i, 12)};--c1:${esc(tc.color)}">
           <div class="art">${artHTML(t)}${status ? `<span class="badge ${status}">${STATUS[status]}</span>` : ""}</div>
           <div class="card-body">
             <span class="card-coll">${esc(tc.name)}</span>

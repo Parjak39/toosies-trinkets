@@ -290,19 +290,19 @@ a { color: inherit; }
 .card {
   display: flex; flex-direction: column;
   background: var(--paper);
-  border: 1px solid var(--line);
+  border: 2px solid #000;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   text-decoration: none;
   overflow: hidden;
-  transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
   animation: pop .45s var(--ease) both;
   animation-delay: calc(var(--i, 0) * 35ms);
 }
-.card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: #b9a78f; }
+.card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
 @keyframes pop { from { opacity: 0; transform: translateY(12px); } }
 
-.art { position: relative; aspect-ratio: 1; overflow: hidden; background: #c99a68; border-bottom: 4px solid var(--c1); }
+.art { position: relative; aspect-ratio: 1; overflow: hidden; background: #c99a68; border-bottom: 2px solid #000; }
 .art img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 .card:hover .art img, .card:hover .art-ph span { transform: scale(1.06); }
 
@@ -329,7 +329,41 @@ a { color: inherit; }
 .badge.one-of-a-kind { background: #f5c542; color: #2a1d00; }
 .badge.made-to-order { background: #1f5e3b; color: #fff; }
 
-.card-body { padding: 1rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: .25rem; flex: 1; }
+.card-body { position: relative; padding: 1.35rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: .25rem; flex: 1; overflow: hidden; }
+.card-body > * { position: relative; z-index: 1; }
+
+/* Holiday touches: a patterned stripe under the picture + a faint icon in the corner */
+.card-body::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px;
+  background: var(--stripe, var(--c1));
+  border-bottom: 2px solid #000;
+}
+.card-body::after {
+  content: var(--mark, none);
+  position: absolute; right: .5rem; bottom: -.6rem;
+  font-size: 4.2rem; line-height: 1;
+  color: var(--c1);
+  opacity: .13;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+.theme-christmas {
+  --stripe: repeating-linear-gradient(-45deg, #b3261e 0 7px, #fff 7px 14px);
+  --mark: "❄";
+  background: linear-gradient(180deg, var(--paper) 60%, #f3f6f1);
+}
+.theme-christmas .card-body::after { color: #1f6b3e; }
+.theme-halloween {
+  --stripe: repeating-linear-gradient(-45deg, #e8650f 0 7px, #111 7px 14px);
+  --mark: "🦇";
+  background: linear-gradient(180deg, var(--paper) 60%, #f6efe8);
+}
+.theme-halloween .card-body::after { filter: grayscale(1); opacity: .16; }
+.theme-hearts { --stripe: repeating-linear-gradient(-45deg, #b4234f 0 7px, #fff 7px 14px); --mark: "♥"; }
+.theme-spring { --stripe: repeating-linear-gradient(-45deg, #2f7d5b 0 7px, #f2d36b 7px 14px); --mark: "✿"; }
+.theme-stars { --stripe: repeating-linear-gradient(90deg, #c8102e 0 10px, #fff 10px 20px, #2b4c9b 20px 30px); --mark: "★"; }
+.theme-leaves { --stripe: repeating-linear-gradient(-45deg, #9a4a1c 0 7px, #d9a441 7px 14px); --mark: "🍁"; }
+.theme-leaves .card-body::after { filter: grayscale(1); opacity: .16; }
 .card-coll { font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--c1); }
 .card-name { font: 700 1.25rem/1.2 var(--display); color: var(--ink); }
 .card-price { margin-top: auto; padding-top: .45rem; font-weight: 700; color: var(--ink); }
