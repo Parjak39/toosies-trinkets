@@ -144,9 +144,45 @@
   });
   $("#about-text").innerHTML = [].concat(SITE.about || []).map((p) => `<p>${esc(p)}</p>`).join("");
   $("#year").textContent = new Date().getFullYear();
-  const contactBtn = $("#contact-email");
-  if (SITE.email) contactBtn.href = `mailto:${SITE.email}`;
-  else contactBtn.hidden = true;
+  /* ---------- Email ----------
+     "mailto:" links only work when the visitor's device has an email app set up,
+     so the address is also shown on the page, with Copy and Gmail options. */
+  const gmailLink = (subject) =>
+    `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE.email)}${subject ? `&su=${encodeURIComponent(subject)}` : ""}`;
+
+  if (SITE.email) {
+    $("#contact-email").href = `mailto:${SITE.email}`;
+    $("#contact-address").href = `mailto:${SITE.email}`;
+    $("#contact-address").textContent = SITE.email;
+    $("#contact-gmail").href = gmailLink();
+    document.querySelectorAll(".email-text").forEach((el) => (el.textContent = SITE.email));
+  } else {
+    $("#email-card").hidden = true;
+    $("#ask-alt").hidden = true;
+  }
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const ta = Object.assign(document.createElement("textarea"), { value: text });
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.append(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    }
+  }
+  document.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-copy-email]");
+    if (!btn || !SITE.email) return;
+    const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
+    btn.textContent = (await copyText(SITE.email)) ? "Copied!" : "Couldn't copy";
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => (btn.textContent = label), 2000);
+  });
 
   /* ---------- Theme ---------- */
   function applyTheme(c) {
