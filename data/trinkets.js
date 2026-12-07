@@ -123,6 +123,56 @@ window.COLLECTIONS = [
 window.TRINKETS = [
   // ── Christmas ────────────────────────────────────────────────
   {
+    id: "snowman-and-tree",
+    name: "Small Snowman & Christmas Tree",
+    collection: "christmas",
+    images: ["images/trinkets/snowman-and-tree.jpg"],
+    description:
+      "A white wooden snowman with a stained top hat and a red-and-white twine scarf, beside a tall green tree on a dark stained base.",
+    price: "$25",
+    size: "Tree 15 in tall, snowman 8 in tall",
+  },
+  {
+    id: "large-snowman-and-tree",
+    name: "Large Snowman & Christmas Tree",
+    collection: "christmas",
+    images: ["images/trinkets/large-snowman-and-tree.jpg"],
+    description:
+      "A big white wooden snowman with a black top hat, a carrot nose and a red-striped ribbon scarf, standing beside a tall green tree on a frosted base.",
+    price: "$28",
+    size: "Tree 15 in tall, snowman 10 in tall",
+  },
+  {
+    id: "small-christmas-tree-set",
+    name: "Small Christmas Tree Set",
+    collection: "christmas",
+    images: ["images/trinkets/small-christmas-tree-set.jpg"],
+    description:
+      "A set of three wooden trees in green, red and white on a dark stained base.",
+    price: "$22",
+    size: "8 in tall (tallest tree)",
+  },
+  {
+    id: "medium-christmas-tree-set",
+    name: "Medium Christmas Tree Set",
+    collection: "christmas",
+    images: ["images/trinkets/medium-christmas-tree-set.jpg"],
+    description:
+      "A set of three wooden trees in red, white and green on a dark stained base.",
+    price: "$24",
+    size: "9 in tall (tallest tree)",
+  },
+  {
+    id: "tall-christmas-tree-set",
+    name: "Tall Christmas Tree Set",
+    collection: "christmas",
+    images: ["images/trinkets/tall-christmas-tree-set.jpg"],
+    description:
+      "A set of three tall, slender wooden trees in green, red and white on a green stained base.",
+    price: "$26",
+    size: "15 in tall (tallest tree)",
+  },
+  {
     id: "wooden-gnome",
     name: "Block Gnome",
     collection: "christmas",
@@ -134,7 +184,6 @@ window.TRINKETS = [
     size: "8 in tall",
     materials: "Pine post, acrylic paint, matte sealer",
     year: 2026,
-    featured: true,
   },
   {
     id: "wooden-star",
