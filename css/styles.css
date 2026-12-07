@@ -390,20 +390,15 @@ a { color: inherit; }
   box-shadow: var(--shadow);
   padding: 1.6rem 1.25rem 1.3rem;
 }
-.email-address {
-  display: inline-block;
+.contact .email-address {
   font: 700 clamp(1.15rem, 3.6vw, 1.6rem)/1.2 var(--display);
   color: var(--ink);
-  text-decoration: none;
   word-break: break-all;
-  margin-bottom: 1.2rem;
+  margin: 0 0 1.2rem;
 }
-.email-address:hover { text-decoration: underline; text-underline-offset: 4px; }
 .contact-actions { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; }
 .btn-outline { background: transparent; color: var(--ink); border-color: var(--ink); }
 .btn-outline:hover { background: var(--ink); color: #fff; filter: none; }
-.contact .email-help { font-size: .88rem; margin: 1.1rem 0 0; }
-.email-help a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
 
 .ask-alt { margin: .8rem 0 0; font-size: .88rem; color: var(--muted); }
 .ask-alt strong { color: var(--ink); font-weight: 600; word-break: break-all; }

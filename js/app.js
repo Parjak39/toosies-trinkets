@@ -145,16 +145,13 @@
   $("#about-text").innerHTML = [].concat(SITE.about || []).map((p) => `<p>${esc(p)}</p>`).join("");
   $("#year").textContent = new Date().getFullYear();
   /* ---------- Email ----------
-     "mailto:" links only work when the visitor's device has an email app set up,
-     so the address is also shown on the page, with Copy and Gmail options. */
+     Email buttons open a new Gmail message in a new tab. The address is also
+     shown on the page with a Copy button for people who use something else. */
   const gmailLink = (subject) =>
     `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE.email)}${subject ? `&su=${encodeURIComponent(subject)}` : ""}`;
 
   if (SITE.email) {
-    $("#contact-email").href = `mailto:${SITE.email}`;
-    $("#contact-address").href = `mailto:${SITE.email}`;
-    $("#contact-address").textContent = SITE.email;
-    $("#contact-gmail").href = gmailLink();
+    $("#contact-email").href = gmailLink();
     document.querySelectorAll(".email-text").forEach((el) => (el.textContent = SITE.email));
   } else {
     $("#email-card").hidden = true;
@@ -345,7 +342,7 @@
     const ask = $("#detail-ask");
     if (SITE.email) {
       ask.hidden = false;
-      ask.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`Question about: ${t.name}`)}`;
+      ask.href = gmailLink(`Question about: ${t.name}`);
     } else ask.hidden = true;
 
     const many = state.list.length > 1;

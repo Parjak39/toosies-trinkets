@@ -72,7 +72,7 @@ and background scene. Visitors can switch to any collection with the dropdown in
 ### Your email
 
 The contact email is set in `SITE` (`email`). The "Email us" and
-"Ask about this trinket" buttons use it.
+"Ask about this trinket" buttons open a new Gmail message to it in a new tab.
 
 ## Preview on your computer
 
