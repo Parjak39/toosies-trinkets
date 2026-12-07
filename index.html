@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Toosie's Trinkets · Handmade Holiday Decorations</title>
-  <meta name="description" content="Handmade holiday trinkets and decorations from Toosie's Trinkets.">
+  <title>Toosie's Trinkets · Handmade Wooden Holiday Decor</title>
+  <meta name="description" content="Handmade wooden holiday trinkets and decorations from Toosie's Trinkets.">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -18,27 +18,39 @@
     <div class="wrap header-inner">
       <a href="./" class="brand">
         <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M20 2.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <rect x="15" y="7" width="10" height="5" rx="1.5" fill="var(--accent-2)"/>
-          <circle cx="20" cy="24.5" r="12.5" fill="var(--accent)"/>
-          <path d="M9 23c4.5 3.2 17.5 3.2 22 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <circle cx="15" cy="19.5" r="2.3" fill="#fff" fill-opacity=".55"/>
+          <circle cx="20" cy="20" r="17" fill="#c8955f" stroke="#6b4423" stroke-width="3"/>
+          <circle cx="20" cy="20" r="11.5" fill="none" stroke="#8a5a32" stroke-width="1.5"/>
+          <circle cx="20" cy="20" r="6.5" fill="none" stroke="#8a5a32" stroke-width="1.5"/>
+          <circle cx="20" cy="20" r="2" fill="#8a5a32"/>
+          <path d="M20 4.5 21.5 12" stroke="#6b4423" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
-        <span class="brand-name" data-site="name">Toosie's Trinkets</span>
+        <span class="brand-text">
+          <span class="brand-name" data-site="name">Toosie's Trinkets</span>
+          <span class="brand-sub">Handmade wooden decor</span>
+        </span>
       </a>
-      <nav class="nav" aria-label="Main">
-        <a href="#collections">Trinkets</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <div class="header-right">
+        <nav class="nav" aria-label="Main">
+          <a href="#collections">Trinkets</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <label class="picker">
+          <span class="visually-hidden">Choose a collection</span>
+          <select id="picker"></select>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </label>
+      </div>
     </div>
+    <div class="header-decor" id="header-decor" aria-hidden="true"></div>
   </header>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero" id="hero">
+      <div class="scene" id="scene" aria-hidden="true"></div>
       <div class="flurry" id="flurry" aria-hidden="true"></div>
       <div class="wrap hero-inner">
-        <p class="eyebrow" id="hero-eyebrow">Handmade holiday decorations</p>
+        <p class="eyebrow" id="hero-eyebrow">Handmade wooden decor</p>
         <h1 data-site="headline">Little trinkets for every season</h1>
         <p class="lede" data-site="tagline"></p>
         <div class="hero-actions">
@@ -66,10 +78,10 @@
 
         <p class="result-count" id="result-count" aria-live="polite"></p>
         <div class="grid" id="grid"></div>
-        <p class="empty" id="empty" hidden>No trinkets match that search. Try another word!</p>
+        <p class="empty" id="empty" hidden>No trinkets match that search. Try another word.</p>
 
         <div class="coming" id="coming" hidden>
-          <h3>Coming soon</h3>
+          <h3>Coming soon from the workshop</h3>
           <div class="coming-list" id="coming-list"></div>
         </div>
       </div>
@@ -78,7 +90,7 @@
     <section id="about" class="about">
       <div class="wrap about-inner">
         <div class="about-art" aria-hidden="true">
-          <span>🔨</span><span>🎨</span><span>✂️</span><span>🪵</span>
+          <span>🔨</span><span>🪚</span><span>🪵</span><span>📐</span>
         </div>
         <div>
           <p class="eyebrow">Our story</p>
@@ -98,14 +110,19 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <p>© <span id="year"></span> <span data-site="name">Toosie's Trinkets</span> · Handmade with care</p>
+    <div class="wrap footer-inner">
+      <p>© <span id="year"></span> <span data-site="name">Toosie's Trinkets</span> · Handmade from wood</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#collections">Trinkets</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
   </footer>
 
   <dialog id="detail" class="detail" aria-labelledby="detail-title">
     <button class="icon-btn detail-close" id="detail-close" aria-label="Close">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     </button>
     <div class="detail-inner">
       <div class="detail-media">
@@ -121,11 +138,11 @@
         <a class="btn btn-primary" id="detail-ask" href="#">Ask about this trinket</a>
         <div class="detail-nav">
           <button class="icon-btn" id="detail-prev" aria-label="Previous trinket">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <span id="detail-pos"></span>
           <button class="icon-btn" id="detail-next" aria-label="Next trinket">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
       </div>

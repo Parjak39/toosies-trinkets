@@ -52,10 +52,22 @@ add a trinket with that `collection` id, it gets its own filter button automatic
 
 To add a brand-new one, copy a collection block and give it a new `id`, `name`, `emoji` and colors.
 
+Each collection also has a `scene`, which sets the background effect at the top of the page:
+
+| scene | what it shows |
+|---|---|
+| `christmas` | falling snowflakes, a snow drift, a string of twinkling lights under the menu |
+| `halloween` | moon, flying bats, a cobweb, drifting fog, a dangling spider |
+| `hearts` | hearts floating up |
+| `spring` | falling blossoms |
+| `stars` | twinkling stars |
+| `leaves` | falling autumn leaves |
+| `plain` | a few quiet sparkles |
+
 ### Change the season
 
 Set `currentSeason` in `SITE` (for example `"halloween"`) to change the home page's colors
-and falling sparkles.
+and background scene. Visitors can switch to any collection with the dropdown in the top menu.
 
 ### Your email
 
