@@ -8,7 +8,7 @@ index.html          the page
 css/styles.css      the look
 js/app.js           filters, search and the pop-up details
 data/trinkets.js    ← YOUR CONTENT LIVES HERE
-images/             favicon + your trinket photos
+images/             logo (logo.svg) + your trinket photos
 ```
 
 ## Updating the site

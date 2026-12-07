@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Toosie's Trinkets</title>
+  <!-- Wood badge -->
+  <circle cx="50" cy="50" r="47" fill="#c8955f" stroke="#3b2614" stroke-width="3"/>
+  <circle cx="50" cy="50" r="37" fill="none" stroke="#a87443" stroke-width="1.2" opacity=".6"/>
+  <circle cx="50" cy="50" r="27" fill="none" stroke="#a87443" stroke-width="1.2" opacity=".5"/>
+  <!-- Two T's sharing one crossbar: the year's holidays, left to right -->
+  <g transform="translate(50 50) scale(.72) translate(-50 -50)" stroke-linejoin="round">
+    <path d="M22.5 36h15v38h5v7h-25v-7h5z" fill="#2a1f18" stroke="#111" stroke-width="3"/>
+    <path d="M62.5 36h15v38h5v7h-25v-7h5z" fill="#2a1f18" stroke="#111" stroke-width="3"/>
+    <rect x="6" y="20" width="14.67" height="16" fill="#d81b60"/>  <!-- Valentine's -->
+    <rect x="20.67" y="20" width="14.67" height="16" fill="#f9c22e"/>  <!-- Easter -->
+    <rect x="35.33" y="20" width="14.67" height="16" fill="#1e4fa8"/>  <!-- Fourth of July -->
+    <rect x="50" y="20" width="14.67" height="16" fill="#ef6c00"/>  <!-- Halloween -->
+    <rect x="64.67" y="20" width="14.67" height="16" fill="#8d4a1f"/>  <!-- Thanksgiving -->
+    <rect x="79.33" y="20" width="14.67" height="16" fill="#c62828"/>  <!-- Christmas -->
+    <rect x="6" y="20" width="88" height="16" fill="none" stroke="#111" stroke-width="3"/>
+  </g>
+</svg>
