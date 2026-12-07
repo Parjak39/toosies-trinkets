@@ -204,6 +204,124 @@ window.TRINKETS = [
 
   // ── Halloween ────────────────────────────────────────────────
   {
+    id: "black-stitched-pumpkin",
+    name: "Black Stitched Pumpkin",
+    collection: "halloween",
+    images: ["images/trinkets/black-stitched-pumpkin.jpg"],
+    description:
+      "Three boards laced together with twine, burned and stained nearly black so the grain shows through.",
+    price: "$25",
+    featured: true,
+  },
+  {
+    id: "orange-black-stitched-pumpkin",
+    name: "Orange & Black Stitched Pumpkin",
+    collection: "halloween",
+    images: ["images/trinkets/orange-black-stitched-pumpkin.jpg"],
+    description:
+      "Three boards laced together with twine, painted orange and scorched black along the grain, with a masonry nail stem and a twine curl.",
+    price: "$25",
+  },
+  {
+    id: "dark-brown-stitched-pumpkin",
+    name: "Dark Brown Stitched Pumpkin",
+    collection: "halloween",
+    images: ["images/trinkets/dark-brown-stitched-pumpkin.jpg"],
+    description:
+      "Three boards laced together with twine and finished in a deep brown stain that brings out the wood grain.",
+    price: "$25",
+  },
+  {
+    id: "red-stitched-pumpkin",
+    name: "Red Stitched Pumpkin",
+    collection: "halloween",
+    images: ["images/trinkets/red-stitched-pumpkin.jpg"],
+    description:
+      "Three boards laced together with twine and painted a bold barn red.",
+    price: "$25",
+  },
+  {
+    id: "blue-pumpkin",
+    name: "Blue Pumpkin",
+    collection: "halloween",
+    images: ["images/trinkets/blue-pumpkin.jpg"],
+    description:
+      "Upright boards painted bright blue and lightly distressed, with a masonry nail stem.",
+    price: "$25",
+  },
+  {
+    id: "orange-twine-bow-pumpkin",
+    name: "Orange Twine Bow Pumpkin",
+    collection: "halloween",
+    images: ["images/trinkets/orange-twine-bow-pumpkin.jpg"],
+    description:
+      "Scorched orange boards wrapped with a big twine bow and a frayed twine top.",
+    price: "$25",
+  },
+  {
+    id: "orange-horizontal-board-pumpkin",
+    name: "Orange Horizontal Board Pumpkin",
+    collection: "halloween",
+    images: ["images/trinkets/orange-horizontal-board-pumpkin.jpg"],
+    description:
+      "Horizontal boards painted orange and scorched along the grain, with a masonry nail stem.",
+    price: "$25",
+  },
+  {
+    id: "green-pumpkin",
+    name: "Green Pumpkin",
+    collection: "halloween",
+    images: ["images/trinkets/green-pumpkin.jpg"],
+    description:
+      "Upright boards in a deep green stain with dark grain showing through and a masonry nail stem.",
+    price: "$25",
+  },
+  {
+    id: "teal-orange-pumpkin-pair",
+    name: "Teal & Orange Pumpkin Pair",
+    collection: "halloween",
+    images: ["images/trinkets/teal-orange-pumpkin-pair.jpg"],
+    description:
+      "A short teal pumpkin and a tall orange one, both made from upright boards with masonry nail stems.",
+    price: "$25",
+  },
+  {
+    id: "white-orange-pumpkin-pair",
+    name: "White & Orange Pumpkin Pair",
+    collection: "halloween",
+    images: ["images/trinkets/white-orange-pumpkin-pair.jpg"],
+    description:
+      "A distressed white pumpkin and a scorched orange one, both made from upright boards with masonry nail stems.",
+    price: "$25",
+  },
+  {
+    id: "yellow-red-pumpkin-pair",
+    name: "Yellow & Red Pumpkin Pair",
+    collection: "halloween",
+    images: ["images/trinkets/yellow-red-pumpkin-pair.jpg"],
+    description:
+      "A scorched yellow pumpkin and a scorched red one, both made from upright boards with masonry nail stems.",
+    price: "$25",
+  },
+  {
+    id: "green-yellow-pumpkin-pair",
+    name: "Green & Yellow Pumpkin Pair",
+    collection: "halloween",
+    images: ["images/trinkets/green-yellow-pumpkin-pair.jpg"],
+    description:
+      "A tall deep-green pumpkin and a short bright yellow one, both made from upright boards with masonry nail stems.",
+    price: "$25",
+  },
+  {
+    id: "brown-light-blue-pumpkin-pair",
+    name: "Brown & Light Blue Pumpkin Pair",
+    collection: "halloween",
+    images: ["images/trinkets/brown-light-blue-pumpkin-pair.jpg"],
+    description:
+      "A tall brown-stained pumpkin and a short distressed light blue one, both made from upright boards with masonry nail stems.",
+    price: "$25",
+  },
+  {
     id: "pumpkin-stack",
     name: "Stacked Pumpkin Post",
     collection: "halloween",
@@ -215,7 +333,6 @@ window.TRINKETS = [
     size: "14 in tall",
     materials: "Pine, acrylic paint, outdoor sealer",
     year: 2026,
-    featured: true,
   },
   {
     id: "bat-garland",

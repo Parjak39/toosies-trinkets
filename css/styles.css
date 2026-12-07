@@ -302,6 +302,18 @@ a { color: inherit; }
 .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
 @keyframes pop { from { opacity: 0; transform: translateY(12px); } }
 
+/* Wooden frame around each card and the popup: stained boards between the outer and inner black lines */
+.card, .detail {
+  background:
+    linear-gradient(180deg, rgba(255, 220, 170, .14), transparent 30%, rgba(0, 0, 0, .18)),
+    var(--grain),
+    linear-gradient(160deg, #7b4a25, #5c3518 55%, #43260f);
+  background-size: auto, 400px 400px, auto;
+}
+.card { padding: 9px; box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 225, 180, .18), inset 0 0 10px rgba(0, 0, 0, .45); }
+.card .art { border: 2px solid #000; border-radius: 3px 3px 0 0; }
+.card .card-body { background: var(--body-bg, var(--paper)); border: 2px solid #000; border-top: 0; border-radius: 0 0 3px 3px; }
+
 .art { position: relative; aspect-ratio: 1; overflow: hidden; background: #c99a68; border-bottom: 2px solid #000; }
 .art img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 .card:hover .art img, .card:hover .art-ph span { transform: scale(1.06); }
@@ -338,13 +350,13 @@ a { color: inherit; }
 .theme-christmas {
   --stripe: repeating-linear-gradient(-45deg, #b3261e 0 7px, #fff 7px 14px);
   --mark: "❄";
-  background: linear-gradient(180deg, var(--paper) 60%, #f3f6f1);
+  --body-bg: linear-gradient(180deg, var(--paper) 60%, #f3f6f1);
 }
 .theme-christmas .card-body::after { color: #1f6b3e; }
 .theme-halloween {
   --stripe: repeating-linear-gradient(-45deg, #e8650f 0 7px, #111 7px 14px);
   --mark: "🦇";
-  background: linear-gradient(180deg, var(--paper) 60%, #f6efe8);
+  --body-bg: linear-gradient(180deg, var(--paper) 60%, #f6efe8);
 }
 .theme-halloween .card-body::after { filter: grayscale(1); opacity: .16; }
 .theme-hearts { --stripe: repeating-linear-gradient(-45deg, #b4234f 0 7px, #fff 7px 14px); --mark: "♥"; }
@@ -440,21 +452,27 @@ a { color: inherit; }
 .detail {
   width: min(960px, 100% - 2rem);
   max-height: calc(100dvh - 2rem);
-  padding: 0;
-  border: 0;
+  padding: 14px;
+  border: 2px solid #000;
   border-radius: 10px;
-  background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 30px 80px rgba(10, 6, 3, .5);
-  overflow: auto;
+  box-shadow: 0 30px 80px rgba(10, 6, 3, .5), inset 0 0 0 1px rgba(255, 225, 180, .18), inset 0 0 12px rgba(0, 0, 0, .45);
+  overflow: hidden;
 }
 .detail[open] { animation: dialog-in .3s var(--ease); }
 .detail::backdrop { background: rgba(15, 10, 7, .7); backdrop-filter: blur(3px); }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(16px); } }
-.detail-close { position: absolute; top: 1rem; right: 1rem; z-index: 2; }
-.detail-inner { display: grid; grid-template-columns: 1.05fr 1fr; }
+.detail-close { position: absolute; top: calc(14px + 1rem); right: calc(14px + 1rem); z-index: 2; }
+.detail-inner {
+  display: grid; grid-template-columns: 1.05fr 1fr;
+  background: var(--paper);
+  border: 2px solid #000;
+  border-radius: 4px;
+  max-height: calc(100dvh - 2rem - 32px);
+  overflow: auto;
+}
 .detail-media { padding: 1rem; display: flex; flex-direction: column; gap: .75rem; }
-.detail-main { position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #c99a68; border-bottom: 5px solid var(--c1); }
+.detail-main { position: relative; aspect-ratio: 1; border-radius: 4px; overflow: hidden; background: #c99a68; border: 2px solid #000; }
 .detail-main img { width: 100%; height: 100%; object-fit: cover; }
 .detail-main .art-ph span { font-size: clamp(6rem, 14vw, 9rem); }
 .detail-thumbs { display: flex; gap: .5rem; flex-wrap: wrap; }
