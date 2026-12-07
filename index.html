@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toosie's Trinkets · Handmade Holiday Decorations</title>
+  <meta name="description" content="Handmade holiday trinkets and decorations from Toosie's Trinkets.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="./" class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 2.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <rect x="15" y="7" width="10" height="5" rx="1.5" fill="var(--accent-2)"/>
+          <circle cx="20" cy="24.5" r="12.5" fill="var(--accent)"/>
+          <path d="M9 23c4.5 3.2 17.5 3.2 22 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="15" cy="19.5" r="2.3" fill="#fff" fill-opacity=".55"/>
+        </svg>
+        <span class="brand-name" data-site="name">Toosie's Trinkets</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#collections">Trinkets</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="flurry" id="flurry" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow" id="hero-eyebrow">Handmade holiday decorations</p>
+        <h1 data-site="headline">Little trinkets for every season</h1>
+        <p class="lede" data-site="tagline"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#collections">Browse the trinkets</a>
+          <a class="btn btn-ghost" href="#about">Our story</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="collections" class="collections">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="collection-title">All Trinkets</h2>
+          <p id="collection-blurb"></p>
+        </div>
+
+        <div class="toolbar">
+          <div class="chips" id="chips" role="group" aria-label="Filter by collection"></div>
+          <label class="search">
+            <span class="visually-hidden">Search trinkets</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" id="search" placeholder="Search trinkets…" autocomplete="off">
+          </label>
+        </div>
+
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+        <p class="empty" id="empty" hidden>No trinkets match that search. Try another word!</p>
+
+        <div class="coming" id="coming" hidden>
+          <h3>Coming soon</h3>
+          <div class="coming-list" id="coming-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="wrap about-inner">
+        <div class="about-art" aria-hidden="true">
+          <span>🔨</span><span>🎨</span><span>✂️</span><span>🪵</span>
+        </div>
+        <div>
+          <p class="eyebrow">Our story</p>
+          <h2 data-site="aboutTitle">Made at the workbench, together</h2>
+          <div class="about-text" id="about-text"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap contact-inner">
+        <h2>Say hello</h2>
+        <p data-site="contactText"></p>
+        <a class="btn btn-primary" id="contact-email" href="#">Email us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year"></span> <span data-site="name">Toosie's Trinkets</span> · Handmade with care</p>
+    </div>
+  </footer>
+
+  <dialog id="detail" class="detail" aria-labelledby="detail-title">
+    <button class="icon-btn detail-close" id="detail-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="detail-inner">
+      <div class="detail-media">
+        <div class="detail-main" id="detail-main"></div>
+        <div class="detail-thumbs" id="detail-thumbs"></div>
+      </div>
+      <div class="detail-body">
+        <p class="pill" id="detail-collection"></p>
+        <h2 id="detail-title"></h2>
+        <p class="detail-price" id="detail-price"></p>
+        <p class="detail-desc" id="detail-desc"></p>
+        <dl class="detail-facts" id="detail-facts"></dl>
+        <a class="btn btn-primary" id="detail-ask" href="#">Ask about this trinket</a>
+        <div class="detail-nav">
+          <button class="icon-btn" id="detail-prev" aria-label="Previous trinket">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span id="detail-pos"></span>
+          <button class="icon-btn" id="detail-next" aria-label="Next trinket">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data/trinkets.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
